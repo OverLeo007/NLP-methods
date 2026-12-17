@@ -1,0 +1,26 @@
+[
+  {
+    "role": "user",
+    "content": "Old request: Which oak table for four would fit our school library?\nUser update: Now it needs to seat six."
+  },
+  {
+    "role": "assistant",
+    "content": "Which oak table for six would fit our school library?"
+  },
+  {
+    "role": "user",
+    "content": "Old request: What will the paper certificate cost for a student?\nUser update: What if I get the electronic version?"
+  },
+  {
+    "role": "assistant",
+    "content": "What will the electronic certificate cost for a student?"
+  },
+  {
+    "role": "user",
+    "content": "Old request: How do I brew tea?\nUser update: How do I plant potatoes?"
+  },
+  {
+    "role": "assistant",
+    "content": "How do I plant potatoes?"
+  }
+]

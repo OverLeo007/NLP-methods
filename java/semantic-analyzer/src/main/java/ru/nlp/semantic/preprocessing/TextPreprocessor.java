@@ -73,7 +73,8 @@ public class TextPreprocessor {
         return normalizationChain.profile() + "-" + PROFILE_SUFFIX;
     }
 
-    private static String stem(String token) {
+    /** Выделяет основу уже нормализованного токена без удаления стоп-слов. */
+    public static String stem(String token) {
         // Как в Laba2: стемминг только целиком кириллических сегментов вокруг дефиса.
         var parts = HYPHEN_BOUNDARY.split(token);
         var result = new StringBuilder();
