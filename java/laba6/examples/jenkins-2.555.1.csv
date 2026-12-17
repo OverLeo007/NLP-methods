@@ -1,0 +1,7 @@
+id,text
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.555.1/Jenkinsfile#L10-L11,Для всех веток и pull request задание хранит историю последних 50 сборок.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.555.1/Jenkinsfile#L11,Артефакты сохраняются для трёх последних сборок.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.555.1/Jenkinsfile#L12,При запуске новой сборки предыдущая активная сборка этого задания прерывается.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.555.1/Jenkinsfile#L16,В матрицу платформ входят Linux и Windows.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.555.1/Jenkinsfile#L17,Матрица сборки содержит JDK 21 и JDK 25.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.555.1/Jenkinsfile#L86-L87,На выполнение этапа Build / Test отведено до шести часов.

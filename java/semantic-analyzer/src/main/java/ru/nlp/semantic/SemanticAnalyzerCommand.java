@@ -42,7 +42,7 @@ import picocli.CommandLine.Spec;
         description = "Семантический анализ документов: Word2Vec, LSA, CNN и LSTM.",
         subcommands = {SemanticAnalyzerCommand.TrainCommand.class, SemanticAnalyzerCommand.SearchCommand.class,
                 SemanticAnalyzerCommand.GenerateCommand.class, PrepareRiaCommand.class,
-                EvaluateCommand.class},
+                EvaluateCommand.class, ChatCommand.class, PrepareQwenCommand.class, PrepareCommand.class},
         version = "SemanticAnalyzer 0.1.0"
 )
 @RequiredArgsConstructor
@@ -382,8 +382,17 @@ public class SemanticAnalyzerCommand implements Callable<Integer> {
         @Option(names = "--query", required = true, description = "Текст запроса.")
         private String query;
 
+        @Option(names = "--hybrid", description = "Объединить векторную выдачу с BM25 по корпусу модели.")
+        private boolean hybrid;
+
         private SearchResult search(BackendRegistry backends, int top) throws IOException {
-            return backends.require(algorithm).open(model).search(query, top);
+            var session = backends.require(algorithm).open(model);
+
+            if (hybrid) {
+                session = session.withBm25();
+            }
+
+            return session.search(query, top);
         }
     }
 }

@@ -1,0 +1,381 @@
+{
+  "sources": {
+    "rest": "https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/integration/rest-clients.adoc?plain=1",
+    "webflux": "https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/web/webflux-webclient.adoc?plain=1",
+    "retrieve": "https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/web/webflux-webclient/client-retrieve.adoc?plain=1",
+    "boot": "https://github.com/spring-projects/spring-boot/blob/v3.5.16/spring-boot-project/spring-boot-docs/src/docs/antora/modules/reference/pages/io/rest-client.adoc?plain=1"
+  },
+  "questions": [
+    {
+      "id": "s01",
+      "split": "selection",
+      "kind": "api",
+      "question": "Где в интерфейсе с @HttpExchange задать общий путь и тип принимаемого ответа для всех методов?",
+      "query": "Where in the @HttpExchange interface should a common path and the type of accepted response be set for all methods?",
+      "facts": [
+        {
+          "fact": "Указать url и accept в аннотации @HttpExchange на уровне интерфейса.",
+          "sources": [
+            "rest#L904"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "split": "selection",
+      "kind": "api",
+      "question": "Что произойдёт с последующими клиентами при изменении WebClient.Builder и как независимо настроить один из них?",
+      "query": "What will happen to subsequent clients when WebClient.Builder is changed and how can one of them be independently configured?",
+      "facts": [
+        {
+          "fact": "Изменения применяются ко всем последующим клиентам, созданным этим строителем.",
+          "sources": [
+            "boot#L95"
+          ]
+        },
+        {
+          "fact": "Для независимой настройки можно клонировать строитель методом clone().",
+          "sources": [
+            "boot#L95"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "split": "selection",
+      "kind": "api",
+      "question": "Кто обрабатывает ошибочные HTTP-статусы при вызове RestClient.exchange()?",
+      "query": "Who handles the erroneous HTTP status codes when calling RestClient.exchange()?",
+      "facts": [
+        {
+          "fact": "Обработчики статусов автоматически не применяются. Статус проверяет функция, переданная в exchange().",
+          "sources": [
+            "rest#L324"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "split": "selection",
+      "kind": "api",
+      "question": "Куда попадут значения @RequestParam в методе HTTP-интерфейса при типе содержимого application/x-www-form-urlencoded и при другом типе содержимого?",
+      "query": "Where will the values of @RequestParam go in the HTTP interface method when the content type is application/x-www-form-urlencoded and when it is another content type?",
+      "facts": [
+        {
+          "fact": "Для application/x-www-form-urlencoded значения кодируются в теле.",
+          "sources": [
+            "rest#L961"
+          ]
+        },
+        {
+          "fact": "В остальных случаях это параметры строки запроса.",
+          "sources": [
+            "rest#L961"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "split": "selection",
+      "kind": "task",
+      "question": "У всех методов декларативного клиента совпадают путь к ресурсу и формат принимаемых данных. Как указать их один раз?",
+      "query": "All declarative client methods have the same resource path and format of accepted data. How to specify them once?",
+      "facts": [
+        {
+          "fact": "Указать url и accept в аннотации @HttpExchange на уровне интерфейса.",
+          "sources": [
+            "rest#L904"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "split": "selection",
+      "kind": "task",
+      "question": "Отправляю поля формы синхронным клиентом. Какой тип содержимого Spring подставит, если все значения строки, и какой — если одно из них файл?",
+      "query": "Send form fields with a synchronous client. What type of content will Spring insert if all the string values, and what if one of them is a file?",
+      "facts": [
+        {
+          "fact": "Для строковых значений тип по умолчанию — application/x-www-form-urlencoded.",
+          "sources": [
+            "rest#L394"
+          ]
+        },
+        {
+          "fact": "Если хотя бы одно значение не строка, будет multipart/form-data.",
+          "sources": [
+            "rest#L394"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "split": "selection",
+      "kind": "task",
+      "question": "Синхронный HTTP-клиент с цепочкой вызовов уже собран. Можно ли вызывать его из нескольких потоков одновременно?",
+      "query": "A synchronous HTTP client with a call chain has been compiled. Can it be called simultaneously from multiple threads?",
+      "facts": [
+        {
+          "fact": "Готовый RestClient можно безопасно использовать из нескольких потоков.",
+          "sources": [
+            "rest#L20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "split": "selection",
+      "kind": "task",
+      "question": "В Java-интерфейсе для HTTP-запросов накопилось много аргументов. Как объединить их в один объект и подключить его обработку к фабрике прокси?",
+      "query": "In the Java interface for HTTP requests, there are many arguments accumulated. How to combine them into one object and attach their processing to the proxy factory?",
+      "facts": [
+        {
+          "fact": "Параметры объединяют в свой тип и реализуют для него HttpServiceArgumentResolver.",
+          "sources": [
+            "rest#L993",
+            "rest#L1002"
+          ]
+        },
+        {
+          "fact": "Обработчик регистрируют методом customArgumentResolver при настройке HttpServiceProxyFactory.",
+          "sources": [
+            "rest#L1007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "split": "selection",
+      "kind": "multi",
+      "question": "Как в Spring Boot включить Basic-аутентификацию у RestTemplate и каким методом при POST получить адрес созданного ресурса?",
+      "query": "How to enable Basic authentication in Spring Boot with RestTemplate and what method to use for POST to get the URL of the created resource?",
+      "facts": [
+        {
+          "fact": "У RestTemplateBuilder вызвать basicAuthentication с учётными данными и собрать клиент.",
+          "sources": [
+            "boot#L187"
+          ]
+        },
+        {
+          "fact": "Метод postForLocation возвращает адрес из заголовка Location.",
+          "sources": [
+            "rest#L466",
+            "rest#L539"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "split": "selection",
+      "kind": "multi",
+      "question": "В Spring Boot для WebClient доступны и Jetty, и Reactor Netty. Какой транспорт будет выбран по умолчанию и поддерживает ли клиент обратное давление от медленного потребителя?",
+      "query": "In Spring Boot, WebClient supports both Jetty and Reactor Netty. Which transport will be chosen by default, and does the client support reverse pressure from a slow consumer?",
+      "facts": [
+        {
+          "fact": "Spring Boot отдаёт предпочтение Reactor Netty.",
+          "sources": [
+            "boot#L33"
+          ]
+        },
+        {
+          "fact": "WebClient поддерживает механизм обратного давления Reactive Streams.",
+          "sources": [
+            "rest#L447"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "split": "selection",
+      "kind": "multi",
+      "question": "В Boot настроен именованный SSL bundle. Как применить его к WebClient и затем через retrieve получить объект ответа вместе с декодированным телом?",
+      "query": "In Boot an named SSL bundle is configured. How to apply it to WebClient and then use retrieve to get the response object along with the decoded body?",
+      "facts": [
+        {
+          "fact": "На WebClient.Builder применить WebClientSsl через apply(ssl.fromBundle(...)).",
+          "sources": [
+            "boot#L111"
+          ]
+        },
+        {
+          "fact": "Вызвать retrieve().toEntity(T.class), чтобы получить Mono<ResponseEntity<T>>.",
+          "sources": [
+            "retrieve#L4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "split": "selection",
+      "kind": "multi",
+      "question": "Как в Spring Boot получить уже настроенный строитель синхронного RestClient и создать поверх этого клиента прокси своего HTTP-интерфейса?",
+      "query": "RestClient How to get the already configured synchronous RestTemplate builder in Spring Boot and create a proxy for my HTTP interface over this client?",
+      "facts": [
+        {
+          "fact": "Внедрить автоматически настроенный бин RestClient.Builder.",
+          "sources": [
+            "boot#L124",
+            "boot#L141"
+          ]
+        },
+        {
+          "fact": "Передать RestClientAdapter в HttpServiceProxyFactory и вызвать createClient для интерфейса.",
+          "sources": [
+            "rest#L868",
+            "rest#L1007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h01",
+      "split": "holdout",
+      "kind": "api",
+      "question": "Хочу объявить свой RestTemplateBuilder. Как сохранить применение зарегистрированных RestTemplateCustomizer?",
+      "query": "I want to declare my RestTemplateBuilder. How to apply registered RestTemplateCustomizer?",
+      "facts": [
+        {
+          "fact": "Пропустить свой строитель через RestTemplateBuilderConfigurer.configure(...).",
+          "sources": [
+            "boot#L207"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h02",
+      "split": "holdout",
+      "kind": "api",
+      "question": "Как через RestClient.retrieve() прочитать тело сразу в типизированный список, сохранив тип элементов?",
+      "query": "How can I read the body through RestClient.retrieve() into a typed list, preserving the type of elements?",
+      "facts": [
+        {
+          "fact": "Передать в body объект ParameterizedTypeReference с типом списка.",
+          "sources": [
+            "rest#L118"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h03",
+      "split": "holdout",
+      "kind": "api",
+      "question": "Как ведёт себя @RequestHeader у метода HTTP-интерфейса, если заголовок с таким именем уже добавлен?",
+      "query": "What does @RequestHeader behave in an HTTP interface method if a header with that name has already been added?",
+      "facts": [
+        {
+          "fact": "Значения добавляются к существующим, не заменяя их.",
+          "sources": [
+            "rest#L924"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h04",
+      "split": "holdout",
+      "kind": "task",
+      "question": "Передаю синхронному клиенту Spring адрес, который уже закодирован. Как передать его без повторного кодирования?",
+      "query": "Pass the synchronized client Spring address, which is already encoded. How to pass it without re-encoding?",
+      "facts": [
+        {
+          "fact": "Передать готовый java.net.URI либо задать URI через функцию. Строка по умолчанию кодируется.",
+          "sources": [
+            "rest#L73"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h05",
+      "split": "holdout",
+      "kind": "task",
+      "question": "Как отправить объект в JSON синхронным клиентом, включив только выбранные поля, например исключив пароль?",
+      "query": "How to send an object in JSON with a synchronous client, including only selected fields, for example excluding the password?",
+      "facts": [
+        {
+          "fact": "Применить Jackson JSON View, например задать представление через setSerializationView у MappingJacksonValue.",
+          "sources": [
+            "rest#L378"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h06",
+      "split": "holdout",
+      "kind": "task",
+      "question": "На какой библиотеке основан неблокирующий HTTP-клиент Spring и какие кодеки он использует по сравнению с сервером WebFlux?",
+      "query": "On which library is the non-blocking HTTP client Spring based, and what codecs does it use compared to the WebFlux server?",
+      "facts": [
+        {
+          "fact": "API WebClient основан на Reactor.",
+          "sources": [
+            "webflux#L5"
+          ]
+        },
+        {
+          "fact": "Клиент использует те же кодеки для кодирования и декодирования, что и сервер.",
+          "sources": [
+            "webflux#L5",
+            "boot#L20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h07",
+      "split": "holdout",
+      "kind": "multi",
+      "question": "В приложении Boot доступны Apache и Jetty. Как глобально выбрать Jetty для синхронного клиента и какой класс фабрики запросов Spring соответствует этому транспорту?",
+      "query": "In the Boot app, Apache and Jetty are available. How globally should Jetty be chosen for the synchronous client, and which Spring query factory class corresponds to this transport?",
+      "facts": [
+        {
+          "fact": "Задать spring.http.client.factory=jetty.",
+          "sources": [
+            "boot#L249"
+          ]
+        },
+        {
+          "fact": "Фабрика Spring для Jetty называется JettyClientHttpRequestFactory.",
+          "sources": [
+            "rest#L425"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h08",
+      "split": "holdout",
+      "kind": "multi",
+      "question": "Как для WebClient переопределить обработку HTTP-ошибок в одном вызове retrieve и как задать общий обработчик для запросов через HTTP-интерфейс?",
+      "query": "How to override HTTP error handling for WebClient in one retrieve call and how to set a common handler for HTTP requests through the HTTP interface?",
+      "facts": [
+        {
+          "fact": "В одном вызове использовать onStatus на результате retrieve().",
+          "sources": [
+            "retrieve#L87"
+          ]
+        },
+        {
+          "fact": "Установить defaultStatusHandler на строителе WebClient, который использует HTTP-интерфейс.",
+          "sources": [
+            "rest#L1109"
+          ]
+        }
+      ]
+    }
+  ]
+}

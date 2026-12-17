@@ -13,8 +13,6 @@ import ru.nlp.semantic.search.dto.SearchHit;
 /** Неизменяемый индекс с полным перебором документов и cosine-ранжированием. */
 public final class CosineIndex implements SemanticIndex {
 
-    private static final int EXCERPT_LIMIT = 180;
-
     private final List<Entry> entries;
 
     private final int dimensions;
@@ -70,22 +68,7 @@ public final class CosineIndex implements SemanticIndex {
                 similarity += queryVector[i] * entry.values()[i];
             }
 
-            var document = entry.document();
-            String text = document.text().replaceAll("\\s+", " ");
-            int end = Math.min(EXCERPT_LIMIT, text.length());
-
-            if (end < text.length() && Character.isHighSurrogate(text.charAt(end - 1))) {
-                end--;
-            }
-            hits.add(
-                    new SearchHit(
-                            document.id(),
-                            document.title(),
-                            Math.clamp(similarity, -1, 1),
-                            text.substring(0, end),
-                            end < text.length()
-                    )
-            );
+            hits.add(SearchHit.from(entry.document(), Math.clamp(similarity, -1, 1)));
         }
 
         hits.sort(Comparator.comparingDouble(SearchHit::cosine).reversed().thenComparing(SearchHit::id));

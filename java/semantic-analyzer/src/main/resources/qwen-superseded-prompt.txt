@@ -1,0 +1,1 @@
+The update may replace one former value or simply add a compatible detail. Which exact phrase in the old request no longer applies? In query return only the verbatim old phrase, including its preposition if present. For example, "in pencil" if the user now wants ink. If nothing was superseded, return an empty string. Do not return the new value or answer the request.
