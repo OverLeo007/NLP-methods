@@ -7,6 +7,7 @@ import ru.nlp.semantic.corpus.dto.Document;
 import ru.nlp.semantic.exception.InvalidInputException;
 import ru.nlp.semantic.model.base.vectorization.TextVectorizer;
 import ru.nlp.semantic.preprocessing.TextPreprocessor;
+import ru.nlp.semantic.search.dto.SearchHit;
 import ru.nlp.semantic.search.dto.SearchResult;
 
 import lombok.AccessLevel;
@@ -24,6 +25,8 @@ public final class SearchSession {
 
     private final SemanticIndex index;
 
+    private final Bm25Index bm25;
+
     /** Строит общий cosine-индекс через переданный векторизатор любого backend. */
     public static SearchSession create(
             List<Document> documents,
@@ -37,8 +40,16 @@ public final class SearchSession {
                 List.copyOf(documents),
                 preprocessor,
                 vectorizer,
-                new CosineIndex(documents, vectors, vectorizer.dimensions())
+                new CosineIndex(documents, vectors, vectorizer.dimensions()),
+                null
         );
+    }
+
+    /** Добавляет лексический индекс по сохранённому корпусу, используя готовые векторы. */
+    public SearchSession withBm25() {
+        return bm25 == null
+                ? new SearchSession(documents, preprocessor, vectorizer, index, new Bm25Index(documents, preprocessor))
+                : this;
     }
 
     /** Обрабатывает запрос без повторной загрузки модели и построения индекса. */
@@ -53,19 +64,25 @@ public final class SearchSession {
         }
         var query = vectorizer.encode(tokens);
 
-        if (query.knownTokens() == 0 || query.isZero()) {
-            return new SearchResult(
-                    query.knownTokens() == 0 ? "oov" : "zero_vector",
-                    query.knownTokens(),
-                    tokens.size(),
-                    List.of()
-            );
+        String status = "ok";
+        List<SearchHit> hits = List.of();
+
+        if (query.knownTokens() == 0) {
+            status = "oov";
+        } else if (query.isZero()) {
+            status = "zero_vector";
+        } else {
+            hits = index.search(query.values(), bm25 == null ? top : Integer.MAX_VALUE);
         }
 
-        return new SearchResult("ok", query.knownTokens(), tokens.size(), index.search(query.values(), top));
+        if (bm25 != null) {
+            hits = RankFusion.merge(hits, bm25.search(tokens), top);
+        }
+
+        return new SearchResult(hits.isEmpty() ? status : "ok", query.knownTokens(), tokens.size(), hits);
     }
 
-    /** Возвращает число документов, исключённых из выдачи из-за нулевого вектора. */
+    /** Возвращает число документов, исключённых из векторной выдачи из-за нулевого вектора. */
     public long zeroDocuments() {
         return index.zeroDocuments();
     }

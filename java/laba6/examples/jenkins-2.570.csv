@@ -1,0 +1,7 @@
+id,text
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.570/Jenkinsfile#L9-L12,При наличии CHANGE_ID задание хранит историю последних 10 сборок pull request. Для обычной ветки без CHANGE_ID сохраняются последние 50 сборок.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.570/Jenkinsfile#L12,Артефакты сохраняются для трёх последних сборок.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.570/Jenkinsfile#L13,При запуске новой сборки предыдущая активная сборка этого задания прерывается.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.570/Jenkinsfile#L17,В матрицу платформ входят Linux и Windows.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.570/Jenkinsfile#L18,Матрица сборки содержит JDK 21 и JDK 25.
+https://github.com/jenkinsci/jenkins/blob/jenkins-2.570/Jenkinsfile#L82-L83,На выполнение этапа Build / Test отведено до шести часов.
